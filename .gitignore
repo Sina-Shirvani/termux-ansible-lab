@@ -3,3 +3,9 @@
 /generated/
 /multi-vlan.cfg
 /vlan-lab.cfg
+
+# Local Terraform working data and lab outputs
+/terraform/.terraform/
+/terraform/*.tfstate*
+/terraform/*.tfplan
+/terraform/ansible-switches.json
