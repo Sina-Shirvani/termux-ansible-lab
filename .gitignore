@@ -1,2 +1,5 @@
 *.retry
 .ansible/
+/generated/
+/multi-vlan.cfg
+/vlan-lab.cfg

@@ -1,0 +1,9 @@
+hostname {{ switch.hostname }}
+!
+interface Vlan{{ management_vlan }}
+ ip address {{ switch.mgmt_ip }} {{ management_netmask }}
+!
+{% for vlan in vlans %}
+vlan {{ vlan.id }}
+ name {{ vlan.name }}
+{% endfor %}

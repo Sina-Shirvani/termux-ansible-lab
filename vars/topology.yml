@@ -1,0 +1,18 @@
+switches:
+  - hostname: Access-Switch-01
+    mgmt_ip: 10.10.1.11
+  - hostname: Access-Switch-02
+    mgmt_ip: 10.10.1.12
+  - hostname: Core-Switch-01
+    mgmt_ip: 10.10.1.1
+
+management_vlan: 99
+management_netmask: 255.255.255.0
+
+vlans:
+  - id: 10
+    name: USERS
+  - id: 20
+    name: VOICE
+  - id: 99
+    name: MANAGEMENT
