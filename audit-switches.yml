@@ -1,0 +1,30 @@
+- name: Audit simulated switch configurations
+  hosts: localhost
+  connection: local
+  gather_facts: false
+
+  vars_files:
+    - vars/topology.yml
+
+  tasks:
+    - name: Compare each config with the intended config
+      ansible.builtin.template:
+        src: switch.cfg.j2
+        dest: "{{ lab_dir }}/{{ switch.hostname }}.cfg"
+        mode: "0644"
+      loop: "{{ switches }}"
+      loop_control:
+        loop_var: switch
+        label: "{{ switch.hostname }}"
+      check_mode: true
+      register: comparison
+
+    - name: Fail if any switch has drifted
+      ansible.builtin.assert:
+        that: drifted_switches | length == 0
+        success_msg: "All switch configs match the intended state."
+        fail_msg: "Drift detected on {{ drifted_switches | join(', ') }}"
+      vars:
+        drifted_switches: >-
+          {{ comparison.results | selectattr('changed')
+             | map(attribute='switch.hostname') | list }}
